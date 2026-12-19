@@ -1,4 +1,4 @@
-const { getContact } = require('./helpers/getContact')
+const { getContact } = require('../../utils/highLevel')
 
 const availableTargets = {
   'einflussnehmerkursQ2-24': {
@@ -327,7 +327,7 @@ const isValidRequest = async ({ contactEmail, target }) => {
   }
 
   return availableTargets[target].checks.every((check) => {
-    const contactCustomField = contact.customField.find(
+    const contactCustomField = contact.customFields.find(
       (field) => field.id === check.customFieldId
     )
 

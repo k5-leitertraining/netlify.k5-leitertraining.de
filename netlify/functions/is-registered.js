@@ -30,11 +30,15 @@ const handler = async function (event) {
       }),
     }
   } catch (error) {
-    console.error(error)
+    console.error('Registration check failed', {
+      message: error?.message,
+      code: error?.code,
+      upstreamStatus: error?.response?.status,
+    })
     return {
       statusCode: 500,
       headers: corsHeaders,
-      body: JSON.stringify(error),
+      body: JSON.stringify({ error: 'Registration check unavailable' }),
     }
   }
 }

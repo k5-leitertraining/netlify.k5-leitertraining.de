@@ -1,5 +1,4 @@
 const { z } = require('zod')
-const axios = require('axios')
 const { withLogging } = require('../../utils/withLogging')
 const { updateCurrentCourses } = require('../../etc/updateCurrentCourses/index')
 

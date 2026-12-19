@@ -1,4 +1,4 @@
-const { getContact } = require('./helpers/getContact')
+const { getContact } = require('../../utils/highLevel')
 const { getCustomFields } = require('./helpers/getCustomFields')
 
 const availableCourse = {
@@ -341,11 +341,10 @@ const availableCourse = {
 
 const isRegistered = async ({ contactEmail, course }) => {
   const contact = await getContact(contactEmail)
-  const customFields = await getCustomFields()
-
   if (!contact) {
     return false
   }
+  const customFields = await getCustomFields()
 
   const evaluateCheck = (check) => {
     const contactFieldValue = contact[check.field]
@@ -355,7 +354,7 @@ const isRegistered = async ({ contactEmail, course }) => {
           ?.id
       : check.customFieldId
 
-    const contactCustomFieldValue = contact.customField.find(
+    const contactCustomFieldValue = contact.customFields.find(
       (field) => field.id === customFieldId
     )?.value
 

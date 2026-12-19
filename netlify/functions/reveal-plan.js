@@ -20,7 +20,10 @@ const handler = async function (event, context) {
       },
     }
   } catch (error) {
-    console.error(error)
+    console.error('Could not resolve payment plan', {
+      message: error.message,
+      upstreamStatus: error.response?.status,
+    })
     return {
       statusCode: 302,
       headers: {

@@ -1,4 +1,4 @@
-const axios = require('axios')
+const { getContactCustomFields } = require('../../../utils/highLevel')
 
 /**
  * @typedef {Object} CustomField
@@ -23,22 +23,11 @@ const getCustomFields = async () => {
   if (customFieldsPromise) {
     return customFieldsPromise
   }
-  try {
-    customFieldsPromise = axios
-      .get(`https://rest.gohighlevel.com/v1/custom-fields/`, {
-        headers: {
-          Authorization: `Bearer ${process.env.GOHIGHLEVEL_API_TOKEN}`,
-        },
-      })
-      .then((response) => response?.data?.customFields || [])
-      .catch((error) => {
-        console.error('Error getting custom fields', error)
-        return []
-      })
-    return customFieldsPromise
-  } catch (error) {
-    return []
-  }
+  customFieldsPromise = getContactCustomFields().catch((error) => {
+    customFieldsPromise = null
+    throw error
+  })
+  return customFieldsPromise
 }
 
 module.exports = { getCustomFields }
